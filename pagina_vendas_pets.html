@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Nunito',sans-serif;background:#FFF8F0;color:#2C2C2A;line-height:1.6}
+.hero{background:linear-gradient(135deg,#1D4E2A 0%,#2D7A3F 60%,#3B9A50 100%);color:#fff;padding:60px 20px 50px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,0.05)}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-40px;width:250px;height:250px;border-radius:50%;background:rgba(255,255,255,0.04)}
+.badge{display:inline-block;background:#F5C842;color:#2C2C2A;font-size:12px;font-weight:800;padding:6px 18px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,8vw,72px);line-height:1.05;margin-bottom:16px;letter-spacing:1px}
+.hero h1 span{color:#F5C842}
+.hero p{font-size:clamp(16px,3vw,20px);opacity:0.9;max-width:560px;margin:0 auto 32px;font-weight:600}
+.hero-cta{display:inline-block;background:#F5C842;color:#1D4E2A;font-weight:800;font-size:18px;padding:18px 40px;border-radius:50px;text-decoration:none;transition:transform 0.2s;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+.hero-cta:hover{transform:scale(1.04)}
+.hero-sub{margin-top:14px;font-size:13px;opacity:0.7}
+.paw{font-size:28px;margin-bottom:12px}
+.section{padding:50px 20px;max-width:680px;margin:0 auto}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,5vw,42px);text-align:center;color:#1D4E2A;margin-bottom:8px;letter-spacing:0.5px}
+.section-sub{text-align:center;color:#5F5E5A;font-size:15px;margin-bottom:36px}
+.problems{background:#fff;border-radius:16px;padding:30px;border:1px solid #E8E8E0;margin-bottom:20px}
+.problem-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #F1EFE8}
+.problem-item:last-child{border-bottom:none}
+.prob-icon{width:28px;height:28px;border-radius:50%;background:#FCEBEB;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:14px}
+.problem-item p{font-size:15px;color:#444441;font-weight:600}
+.problem-item span{font-size:13px;color:#888780;font-weight:400}
+.solution-box{background:linear-gradient(135deg,#EAF3DE,#D4EDBE);border-radius:16px;padding:30px;border:1px solid #C0DD97;text-align:center;margin-bottom:30px}
+.solution-box h3{font-family:'Bebas Neue',sans-serif;font-size:28px;color:#1D4E2A;margin-bottom:10px}
+.solution-box p{color:#3B6D11;font-size:15px;font-weight:600}
+.benefits-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:30px}
+.benefit-card{background:#fff;border-radius:14px;padding:20px 16px;text-align:center;border:1px solid #E8E8E0}
+.benefit-icon{font-size:28px;margin-bottom:10px}
+.benefit-card h4{font-size:14px;font-weight:800;color:#1D4E2A;margin-bottom:6px}
+.benefit-card p{font-size:12px;color:#888780}
+.whats-inside{background:#fff;border-radius:16px;padding:30px;border:1px solid #E8E8E0;margin-bottom:20px}
+.inside-item{display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid #F1EFE8}
+.inside-item:last-child{border-bottom:none}
+.check{width:24px;height:24px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#3B6D11;font-size:14px;font-weight:800;margin-top:2px}
+.inside-item h4{font-size:15px;font-weight:800;color:#2C2C2A;margin-bottom:3px}
+.inside-item p{font-size:13px;color:#888780}
+.testimonials{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:30px}
+.testimonial{background:#fff;border-radius:14px;padding:22px;border:1px solid #E8E8E0;border-left:4px solid #2D7A3F}
+.testimonial p{font-size:14px;color:#444441;font-style:italic;margin-bottom:14px}
+.testimonial-author{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#1D4E2A;flex-shrink:0}
+.author-info strong{font-size:13px;color:#2C2C2A;display:block}
+.author-info span{font-size:12px;color:#888780}
+.stars{color:#F5C842;font-size:13px;margin-bottom:8px}
+.pricing{background:linear-gradient(135deg,#1D4E2A,#2D7A3F);border-radius:20px;padding:40px 30px;text-align:center;color:#fff;margin-bottom:20px}
+.pricing .old-price{font-size:16px;opacity:0.6;text-decoration:line-through;margin-bottom:4px}
+.pricing .price{font-family:'Bebas Neue',sans-serif;font-size:72px;color:#F5C842;line-height:1;margin-bottom:4px}
+.pricing .price-cents{font-size:20px;color:#F5C842}
+.pricing p{font-size:14px;opacity:0.8;margin-bottom:28px}
+.buy-btn{display:block;background:#F5C842;color:#1D4E2A;font-weight:800;font-size:18px;padding:20px 40px;border-radius:50px;text-decoration:none;transition:transform 0.2s;margin-bottom:14px}
+.buy-btn:hover{transform:scale(1.03)}
+.guarantee{display:flex;align-items:center;gap:10px;justify-content:center;font-size:13px;opacity:0.8;margin-top:10px}
+.urgency{background:#FAEEDA;border:1px solid #FAC775;border-radius:12px;padding:16px 20px;text-align:center;margin-bottom:20px}
+.urgency p{font-size:14px;color:#633806;font-weight:700}
+.faq{background:#fff;border-radius:16px;padding:30px;border:1px solid #E8E8E0;margin-bottom:30px}
+.faq-item{padding:16px 0;border-bottom:1px solid #F1EFE8}
+.faq-item:last-child{border-bottom:none}
+.faq-item h4{font-size:15px;font-weight:800;color:#1D4E2A;margin-bottom:6px}
+.faq-item p{font-size:14px;color:#5F5E5A}
+.footer{background:#1D4E2A;color:#fff;text-align:center;padding:30px 20px;font-size:13px;opacity:0.8}
+.divider{text-align:center;margin:10px 0 30px;font-size:22px}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="paw">🐾</div>
+  <div class="badge">Método comprovado por tutores</div>
+  <h1>Seu cão <span>obediente</span> e <span>saudável</span> em menos de 30 dias</h1>
+  <p>O guia completo de adestramento e saúde para quem quer resultado em casa, sem precisar de veterinário ou adestrador</p>
+  <a href="SEU_LINK_KIWIFY_AQUI" class="hero-cta">Quero o guia agora — R$ 47</a>
+  <div class="hero-sub">🔒 Pagamento 100% seguro · Acesso imediato</div>
+</div>
+
+<div class="section">
+  <div class="section-title">Você se identifica com isso?</div>
+  <div class="section-sub">Se sim, esse guia foi feito pra você</div>
+  <div class="problems">
+    <div class="problem-item">
+      <div class="prob-icon">😤</div>
+      <div><p>Seu cão late demais, destrói objetos ou não obedece nenhum comando</p><span>Comportamento difícil de controlar em casa</span></div>
+    </div>
+    <div class="problem-item">
+      <div class="prob-icon">😰</div>
+      <div><p>Você tem medo de que seu pet esteja doente mas não quer gastar com consulta à toa</p><span>Sinais de saúde que você não sabe interpretar</span></div>
+    </div>
+    <div class="problem-item">
+      <div class="prob-icon">😓</div>
+      <div><p>Já tentou adestradores caros e métodos da internet mas nada funcionou de verdade</p><span>Resultado fraco e dinheiro jogado fora</span></div>
+    </div>
+    <div class="problem-item">
+      <div class="prob-icon">😩</div>
+      <div><p>Seu cão não tem rotina, não come direito e você não sabe se está cuidando bem</p><span>Insegurança sobre o bem-estar do seu pet</span></div>
+    </div>
+  </div>
+
+  <div class="solution-box">
+    <h3>Existe uma solução simples — e ela cabe no seu bolso</h3>
+    <p>Com técnicas certas aplicadas em casa, qualquer tutor consegue resultados reais em semanas. Sem adestrador. Sem veterinário caro. Sem mistério.</p>
+  </div>
+
+  <div class="section-title">O que você vai aprender</div>
+  <div class="section-sub">Resultado visível em menos de 30 dias</div>
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">🎯</div>
+      <h4>Comandos básicos</h4>
+      <p>Senta, fica, vem, não — do zero ao avançado</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🏠</div>
+      <h4>Adestr. em casa</h4>
+      <p>Sem equipamentos caros ou espaço grande</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">❤️</div>
+      <h4>Saúde preventiva</h4>
+      <p>Sinais de alerta que todo tutor precisa saber</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🍗</div>
+      <h4>Alimentação certa</h4>
+      <p>O que pode e o que jamais dar pro seu cão</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">😤</div>
+      <h4>Fim do latido</h4>
+      <p>Técnicas para controlar latidos e ansiedade</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🌙</div>
+      <h4>Rotina ideal</h4>
+      <p>Sono, passeio, treino e alimentação no horário certo</p>
+    </div>
+  </div>
+
+  <div class="section-title">O que está incluído</div>
+  <div class="section-sub">Tudo que você precisa em um só lugar</div>
+  <div class="whats-inside">
+    <div class="inside-item">
+      <div class="check">✓</div>
+      <div><h4>Guia completo de adestramento em casa</h4><p>Passo a passo para ensinar os principais comandos, mesmo sem experiência prévia</p></div>
+    </div>
+    <div class="inside-item">
+      <div class="check">✓</div>
+      <div><h4>Manual de saúde preventiva do pet</h4><p>Sinais de doença, quando ir ao vet e como manter seu cão saudável no dia a dia</p></div>
+    </div>
+    <div class="inside-item">
+      <div class="check">✓</div>
+      <div><h4>Guia de alimentação saudável</h4><p>O que pode, o que é perigoso e como montar uma dieta equilibrada</p></div>
+    </div>
+    <div class="inside-item">
+      <div class="check">✓</div>
+      <div><h4>Planilha de rotina e acompanhamento</h4><p>Organize treinos, refeições e saúde em um só lugar</p></div>
+    </div>
+    <div class="inside-item">
+      <div class="check">✓</div>
+      <div><h4>Checklist de comportamentos perigosos</h4><p>Identifique e corrija os comportamentos mais comuns antes que virem hábito</p></div>
+    </div>
+  </div>
+
+  <div class="section-title">O que dizem os tutores</div>
+  <div class="section-sub">Resultados reais de quem aplicou o método</div>
+  <div class="testimonials">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Em 2 semanas meu Golden parou de pular nas visitas e aprendeu a sentar no comando. Nunca pensei que seria tão fácil aplicando as técnicas certas em casa."</p>
+      <div class="testimonial-author">
+        <div class="avatar">AM</div>
+        <div class="author-info"><strong>Ana Maria</strong><span>Tutora do Thor, 2 anos</span></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"O guia de saúde me ajudou a identificar que meu cão estava com problema de alimentação. Corrigi a dieta e ele ficou muito mais disposto. Valeu cada centavo."</p>
+      <div class="testimonial-author">
+        <div class="avatar">RC</div>
+        <div class="author-info"><strong>Ricardo</strong><span>Tutor da Mel, 4 anos</span></div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Meu cão latia a noite toda. Depois de seguir a rotina do guia, em 3 semanas ele já dormia tranquilo. Minha vizinha até me perguntou o que fiz!"</p>
+      <div class="testimonial-author">
+        <div class="avatar">JS</div>
+        <div class="author-info"><strong>Juliana S.</strong><span>Tutora do Bolt, 1 ano</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="urgency">
+    <p>⏰ Oferta de lançamento — preço especial por tempo limitado</p>
+  </div>
+
+  <div class="pricing">
+    <div class="old-price">De R$ 97,00</div>
+    <div class="price">R$ 47</div>
+    <div class="price-cents">,00 — pagamento único</div>
+    <p>Acesso imediato · Pix, cartão ou boleto · Sem mensalidade</p>
+    <a href="SEU_LINK_KIWIFY_AQUI" class="buy-btn">✅ Quero garantir meu acesso agora</a>
+    <div class="guarantee">🔒 Garantia de 7 dias — se não gostar, devolvemos 100%</div>
+  </div>
+
+  <div class="section-title">Perguntas frequentes</div>
+  <div class="faq">
+    <div class="faq-item">
+      <h4>Funciona para qualquer raça ou idade?</h4>
+      <p>Sim. O método é adaptável para cães de qualquer raça, porte e idade — inclusive para filhotes e cães adultos que nunca foram adestrados.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Preciso ter experiência com adestramento?</h4>
+      <p>Não. O guia foi criado para tutores iniciantes. Tudo é explicado de forma simples, com passo a passo claro e direto.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Como recebo o material?</h4>
+      <p>Assim que o pagamento for confirmado, você recebe o acesso por e-mail em menos de 5 minutos — disponível 24h por dia.</p>
+    </div>
+    <div class="faq-item">
+      <h4>E se eu não gostar?</h4>
+      <p>Você tem 7 dias para pedir reembolso total, sem burocracia e sem precisar justificar.</p>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:20px 0 40px">
+    <a href="SEU_LINK_KIWIFY_AQUI" class="buy-btn" style="display:inline-block;background:#2D7A3F;color:#fff;font-weight:800;font-size:17px;padding:18px 40px;border-radius:50px;text-decoration:none">🐾 Quero meu cão obediente e saudável</a>
+    <div style="margin-top:12px;font-size:13px;color:#888780">Acesso imediato · Garantia de 7 dias</div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>© 2025 · Todos os direitos reservados · Política de privacidade · Termos de uso</p>
+</div>
+
+</body>
+</html>
